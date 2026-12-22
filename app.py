@@ -5,7 +5,11 @@ import pandas as pd
 import pickle
 
 # Load trained model
-model = tf.keras.models.load_model('model.h5')
+@st.cache_resource
+def load_model():
+    return tf.keras.models.load_model('model.h5')
+
+model = load_model()
 
 # Load encoders and scaler
 with open('onehot_encoder_geo.pkl', 'rb') as file:
