@@ -1,6 +1,3 @@
-import os
-
-os.add_dll_directory(r"C:\Windows\System32")
 import streamlit as st
 import numpy as np
 import tensorflow as tf
